@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container narrow">
+    <a class="back-link" href="/">← Back to Student List</a>
+    <section class="card form-card">
+      <p class="eyebrow">NEW RECORD</p>
+      <h1>Add Student</h1>
+      <p class="muted">Enter the required student information below.</p>
+      <% if (error) { %><p class="alert"><%= error %></p><% } %>
+      <form action="/students/add" method="POST" class="student-form">
+        <label>Student ID<input name="student_id" value="<%= student.student_id || '' %>" required maxlength="20"></label>
+        <div class="two-col">
+          <label>First Name<input name="first_name" value="<%= student.first_name || '' %>" required maxlength="100"></label>
+          <label>Last Name<input name="last_name" value="<%= student.last_name || '' %>" required maxlength="100"></label>
+        </div>
+        <label>Course<input name="course" value="<%= student.course || '' %>" required maxlength="100"></label>
+        <div class="two-col">
+          <label>Year Level<select name="year_level" required>
+            <option value="">Select year</option>
+            <% [1,2,3,4,5].forEach(y => { %><option value="<%= y %>" <%= String(student.year_level || '') === String(y) ? 'selected' : '' %>><%= y %></option><% }); %>
+          </select></label>
+          <label>Email<input type="email" name="email" value="<%= student.email || '' %>" required maxlength="150"></label>
+        </div>
+        <div class="form-actions"><button class="button primary" type="submit">Save Student</button><a class="button light" href="/">Cancel</a></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

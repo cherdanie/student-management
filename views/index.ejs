@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STUDENT RECORDS</p>
+        <h1>Student Management System</h1>
+        <p class="muted">Manage student information in one place.</p>
+      </div>
+      <a class="button primary" href="/students/add">+ Add Student</a>
+    </header>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>Student List</h2>
+          <p class="muted"><%= students.length %> record(s) shown</p>
+        </div>
+        <form class="search-form" action="/students/search" method="GET">
+          <input type="text" name="keyword" placeholder="Search ID, name, or course..." value="<%= keyword %>">
+          <button class="button" type="submit">Search</button>
+          <a class="button light" href="/">Reset</a>
+        </form>
+      </div>
+
+      <% if (error) { %><p class="alert"><%= error %></p><% } %>
+      <% if (success) { %><p class="success"><%= success %></p><% } %>
+
+      <% if (students.length === 0) { %>
+        <div class="empty"><h3>No students found</h3><p>Try another keyword or add a student record.</p></div>
+      <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Student ID</th><th>Name</th><th>Course</th><th>Year</th><th>Email</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+          <% students.forEach(student => { %>
+            <tr>
+              <td><strong><%= student.student_id %></strong></td>
+              <td><%= student.first_name %> <%= student.last_name %></td>
+              <td><%= student.course %></td>
+              <td><span class="year-pill"><%= student.year_level %></span></td>
+              <td><%= student.email %></td>
+              <td class="actions">
+                <a class="button small" href="/students/edit/<%= student.id %>">Edit</a>
+                <form action="/students/delete/<%= student.id %>" method="POST" onsubmit="return confirm('Delete this student record?');">
+                  <button class="button small danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </section>
+    <footer>Student Management System · Application Development and Emerging Technology</footer>
+  </main>
+</body>
+</html>
