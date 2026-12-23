@@ -1,0 +1,35 @@
+# Pre-deployment Audit
+
+Date: 2026-12-17
+
+## Git History Secret Scan
+
+Command:
+`git log -p | grep -iE "password|secret|token|api[_-]?key" | head`
+
+Result:
+The committed history contains variable names and example placeholders only. No real database password or production session secret was found.
+
+## npm Audit
+
+Command:
+`npm audit --audit-level=high`
+
+Result:
+No high or critical vulnerabilities are reported at the time of this audit.
+The development dependency audit reports two moderate severity `minimatch` findings in `nodemon`.
+
+## Production Dependency Install
+
+Command:
+`npm ci --omit=dev`
+
+Result:
+The production-only install completed successfully and reported zero vulnerabilities.
+
+## Application Start
+
+Command:
+`npm start`
+
+The server should start on `process.env.PORT || 3000`. Start verification and `/health` smoke testing are required again after deployment.

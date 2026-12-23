@@ -1,0 +1,77 @@
+<%- include('partials/header',{title}) %>
+
+<%
+  const active = tickets.filter(t => t.status === 'serving' || t.status === 'called');
+  const current = active[0];
+  const waiting = tickets.filter(t => t.status === 'waiting').length;
+%>
+<div class="page-heading">
+  <div><h1>Queue desk</h1><p>Call students and update their tickets.</p></div>
+  <form class="toolbar" method="get" action="/queue/staff">
+    <label>Service
+      <select name="service_id">
+        <% services.forEach(x=>{ %>
+        <option value="<%= x.id %>" <%= Number(serviceId)===x.id?'selected':'' %>><%= x.name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <button class="button secondary">Show queue</button>
+  </form>
+</div>
+
+<section class="desk">
+  <div class="desk-now">
+    <% if (current) { %>
+      <span><%= current.status === 'serving' ? 'Now serving' : 'Now calling' %></span>
+      <strong><%= current.ticket_number %></strong>
+      <span><%= current.full_name %></span>
+    <% } else { %>
+      <span>Now serving</span>
+      <strong>—</strong>
+      <span>No ticket is being served</span>
+    <% } %>
+  </div>
+  <div class="desk-next">
+    <p><b class="num"><%= waiting %></b> waiting</p>
+    <form method="post" action="/queue/call-next">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="service_id" value="<%= serviceId %>">
+      <button class="button amber">Call next waiting student</button>
+    </form>
+  </div>
+</section>
+
+<% if(!tickets.length){ %>
+<p class="empty">No tickets for this service today.</p>
+<% }else{ %>
+<div class="tablewrap">
+  <table class="responsive">
+    <thead><tr><th>Ticket</th><th>Student</th><th>Student no.</th><th>Status</th><th>Update</th></tr></thead>
+    <tbody>
+    <% tickets.forEach(t=>{ %>
+    <tr>
+      <td data-label="Ticket"><b class="num"><%= t.ticket_number %></b></td>
+      <td data-label="Student"><%= t.full_name %></td>
+      <td data-label="Student no."><%= t.student_number||'—' %></td>
+      <td data-label="Status"><span class="status <%= t.status %>"><%= t.status.replace('_',' ') %></span></td>
+      <td data-label="Update">
+        <% if(['waiting','called','serving'].includes(t.status)){ %>
+        <form class="inline" method="post" action="/queue/<%= t.id %>/status">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <select name="status" aria-label="New status for <%= t.ticket_number %>">
+            <option value="serving">Serving</option>
+            <option value="completed" <%= t.status==='serving'?'selected':'' %>>Completed</option>
+            <option value="no_show">No-show</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button class="button small">Save</button>
+        </form>
+        <% }else{ %>—<% } %>
+      </td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('partials/footer') %>

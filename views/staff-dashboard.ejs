@@ -1,0 +1,21 @@
+<%- include('partials/header',{title}) %>
+
+<div class="page-heading">
+  <div><h1><%= departmentName %> queue</h1><p>Today's tickets for your department.</p></div>
+  <a class="button" href="/queue/staff">Open queue desk</a>
+</div>
+<section class="department-grid">
+  <% if(!services.length){ %><p class="empty">No active services are assigned to this department.</p><% } %>
+  <% services.forEach(service=>{ %>
+  <article class="board">
+    <div class="board-head"><h3><%= service.name %></h3><small><%= service.department_name %></small></div>
+    <dl class="board-metrics">
+      <div class="lead"><dt>Waiting</dt><dd><%= service.waiting %></dd></div>
+      <div><dt>Called</dt><dd><%= service.called %></dd></div>
+      <div><dt>Serving</dt><dd><%= service.serving %></dd></div>
+    </dl>
+    <a class="board-link" href="/queue/staff?service_id=<%= service.id %>">Manage this queue</a>
+  </article>
+  <% }) %>
+</section>
+<%- include('partials/footer') %>

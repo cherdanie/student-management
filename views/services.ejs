@@ -1,0 +1,31 @@
+<%- include('partials/header',{title}) %>
+
+<div class="page-heading"><div><h1>Manage services</h1><p>Organize the services available in each department.</p></div></div>
+<section class="panel">
+  <h2>Add service</h2>
+  <form method="post" action="/admin/services" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+    <label>Service name<input name="name" maxlength="100" required/></label>
+    <label>Department<select name="department_id" required><option value="">Select department</option><% departments.forEach(d=>{ %><option value="<%= d.id %>"><%= d.name %></option><% }) %></select></label>
+    <label>Description<input name="description" maxlength="255"/></label>
+    <button class="button">Add service</button>
+  </form>
+</section>
+<h2 class="section-title">Existing services</h2>
+<div class="tablewrap">
+  <table class="responsive">
+    <thead><tr><th>Service</th><th>Department</th><th>Description</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    <% services.forEach(x=>{ %>
+    <tr>
+      <td data-label="Service"><strong><%= x.name %></strong></td>
+      <td data-label="Department"><%= x.department_name %></td>
+      <td data-label="Description"><%= x.description||'—' %></td>
+      <td data-label="Status"><span class="status <%= x.is_active?'active':'inactive' %>"><%= x.is_active?'Active':'Inactive' %></span></td>
+      <td data-label="Action"><form method="post" action="/admin/services/<%= x.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrfToken %>"/><button class="button secondary small"><%= x.is_active?'Deactivate':'Activate' %></button></form></td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/footer') %>

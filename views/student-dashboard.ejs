@@ -1,0 +1,50 @@
+<%- include('partials/header',{title}) %>
+
+<div class="page-heading">
+  <div>
+    <h1>Welcome, <%= currentUser.fullName %></h1>
+    <p>Join a service queue or check your active tickets.</p>
+  </div>
+  <a class="button secondary" href="/queue/mine">View ticket history</a>
+</div>
+
+<h2 class="section-title">Your active tickets</h2>
+<% if (!tickets.length) { %>
+<p class="empty">You have no active tickets. Join a queue below when you are ready.</p>
+<% } else { %>
+<section class="ticket-list">
+  <% tickets.forEach(ticket => { %>
+  <article class="ticket is-<%= ticket.status %>">
+    <strong class="ticket-number"><%= ticket.ticket_number %></strong>
+    <div class="ticket-body">
+      <h3><%= ticket.service_name %></h3>
+      <span class="status <%= ticket.status %>"><%= ticket.status.replace('_', ' ') %></span>
+      <small>Joined <%= new Date(ticket.created_at).toLocaleString() %></small>
+    </div>
+  </article>
+  <% }) %>
+</section>
+<% } %>
+
+<h2 class="section-title">Available services</h2>
+<% if (!services.length) { %>
+<p class="empty">No services are available right now. Please check again later.</p>
+<% } else { %>
+<section class="service-list">
+  <% services.forEach(service => { %>
+  <article class="service-row">
+    <span class="department-code" aria-hidden="true"><%= service.department_code %></span>
+    <div>
+      <h3><%= service.name %></h3>
+      <p><% if (service.department_name !== service.name) { %><%= service.department_name %>. <% } %><%= service.description || 'Campus service desk' %></p>
+    </div>
+    <form method="post" action="/queue/join">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="service_id" value="<%= service.id %>" />
+      <button class="button">Join queue</button>
+    </form>
+  </article>
+  <% }) %>
+</section>
+<% } %>
+<%- include('partials/footer') %>

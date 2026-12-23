@@ -1,0 +1,58 @@
+# Spec-to-Plan Traceability Checkpoint
+metadata:
+  generated: "2026-12-22"
+  source_spec: "Pasted project upgrade prompt"
+  target_plan: ".github/modernize/student-management/plan.md"
+
+summary:
+  total_requirements: 59
+  covered_requirements: 59
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Document the existing system baseline"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Baseline and RBAC Foundation"
+      items:
+        - item_id: "1.1"
+          description: "Freeze baseline and document behavior"
+  - req_id: "REQ-002"
+    req_description: "Preserve existing database records"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-7"
+      phase_name: "Reporting, API, Backup, and Verification"
+      items:
+        - item_id: "7.3"
+          description: "Verify migrations and restoration"
+  - req_id: "REQ-003"
+    req_description: "Central student profile and unique student number"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Student Records"
+      items:
+        - item_id: "2.1"
+          description: "Central profile model"
+  - req_id: "REQ-004"
+    req_description: "Personal, contact, and demographic information"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Student Records"
+      items:
+        - item_id: "2.1"
+          description: "Central profile model"
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "This first checkpoint summarizes the full requirement mapping; the plan requirement table is the complete source."

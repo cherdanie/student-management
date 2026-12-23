@@ -1,0 +1,56 @@
+<%- include('partials/header',{title}) %>
+
+<div class="page-heading">
+  <div><h1>Hello, <%= currentUser.fullName %></h1><p>Signed in as <b><%= currentUser.role %></b></p></div>
+</div>
+<% if(currentUser.role==='student'){ %>
+<h2 class="section-title">Available services</h2>
+<section class="service-list">
+  <% services.forEach(s=>{ %>
+  <article class="service-row">
+    <span class="department-code" aria-hidden="true">Q</span>
+    <div><h3><%= s.name %></h3><p><%= s.description||'Campus service desk' %></p></div>
+    <form method="post" action="/queue/join">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="service_id" value="<%= s.id %>" />
+      <button class="button">Join queue</button>
+    </form>
+  </article>
+  <% }) %>
+</section>
+<h2 class="section-title">Recent tickets</h2>
+<% if(!tickets.length){ %>
+<p class="empty">No tickets yet.</p>
+<% }else{ %>
+<div class="tablewrap">
+  <table class="responsive">
+    <thead><tr><th>Ticket</th><th>Service</th><th>Status</th><th>Joined</th></tr></thead>
+    <tbody>
+    <% tickets.forEach(t=>{ %>
+    <tr>
+      <td data-label="Ticket"><b class="num"><%= t.ticket_number %></b></td>
+      <td data-label="Service"><%= t.service_name %></td>
+      <td data-label="Status"><span class="status <%= t.status %>"><%= t.status.replace('_',' ') %></span></td>
+      <td data-label="Joined"><%= new Date(t.created_at).toLocaleString() %></td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<p><a href="/queue/mine">View all tickets</a></p>
+<% } %>
+<% }else{ %>
+<section class="tally">
+  <% Object.keys(stats).forEach(k=>{ %>
+  <div class="tally-item <%= k %>"><strong><%= stats[k] %></strong><span><%= k %></span></div>
+  <% }) %>
+</section>
+<% if(['staff','registrar'].includes(currentUser.role)){ %>
+<section class="panel">
+  <h2>Queue desk</h2>
+  <p>Call the next waiting student and update ticket statuses.</p>
+  <a class="button" href="/queue/staff">Open queue desk</a>
+</section>
+<% } %>
+<% } %>
+<%- include('partials/footer') %>

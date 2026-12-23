@@ -1,0 +1,53 @@
+metadata:
+  generated: "2026-12-22"
+  source_tasks: ".github/modernize/student-management/plan.md"
+  last_updated: "2026-12-22"
+summary:
+  total_tasks: 32
+  completed_tasks: 10
+  in_progress_tasks: 0
+  pending_tasks: 22
+  completion_percentage: 31.25
+tasks:
+  - task_id: "T001"
+    description: "Document baseline"
+    status: "completed"
+  - task_id: "T002"
+    description: "Record baseline test results"
+    status: "completed"
+  - task_id: "T003"
+    description: "Add role compatibility migration"
+    status: "completed"
+  - task_id: "T004"
+    description: "Centralize permissions"
+    status: "completed"
+  - task_id: "T005"
+    description: "Add audit foundations"
+    status: "completed"
+  - task_id: "T006"
+    description: "Review security foundations"
+    status: "completed"
+  - task_id: "T007"
+    description: "Add student profile migration"
+    status: "completed"
+  - task_id: "T008"
+    description: "Implement registrar profile routes"
+    status: "completed"
+  - task_id: "T009"
+    description: "Add registrar and student profile views"
+    status: "completed"
+  - task_id: "T010"
+    description: "Implement secure document upload"
+    status: "pending"
+  - task_id: "T011"
+    description: "Add profile history and audit writes"
+    status: "completed"
+pending_tasks:
+  - task_id: "T010"
+    blocked_by: ["T010"]
+    priority: "P1"
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "This batch implements the foundation and student-record phase only."

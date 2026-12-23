@@ -1,0 +1,18 @@
+<%- include('../partials/header',{title}) %>
+
+<div class="page-heading"><div><h1>My Profile</h1><p>The registrar maintains these details.</p></div></div>
+<section class="panel profile">
+  <div class="profile-id">
+    <h2><%= profile.full_name %></h2>
+    <p class="num"><%= profile.student_number || '-' %></p>
+    <span class="status <%= profile.enrollment_status %>"><%= profile.enrollment_status.replace(/_/g,' ') %></span>
+  </div>
+  <dl class="rows">
+    <div><dt>Email</dt><dd><%= profile.contact_email || profile.email %></dd></div>
+    <div><dt>Phone</dt><dd><%= profile.phone || '-' %></dd></div>
+    <div><dt>Address</dt><dd><%= profile.address || '-' %></dd></div>
+    <div><dt>Course</dt><dd><%= profile.course || '-' %></dd></div>
+    <div><dt>Year level</dt><dd><%= profile.year_level || '-' %></dd></div>
+  </dl>
+</section>
+<%- include('../partials/footer') %>

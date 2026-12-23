@@ -1,0 +1,27 @@
+CAMPUS QUEUE DEPARTMENT UPGRADE
+
+This ZIP contains the upgraded project source. It deliberately excludes .env, .git, node_modules, and the nested duplicate project folder.
+
+IMPORTANT: Back up your current project folder and export your student_queuing_system database before applying this upgrade.
+
+1. Extract the ZIP.
+2. Copy the contents of the extracted student_queue_system-main folder into your working project folder, replacing matching source files. Keep your existing .env file; do not replace it with .env.example.
+3. In phpMyAdmin, select the student_queuing_system database and use Import or SQL to run database/migrations/002_department_queueing.sql ONCE. Do not run it on a fresh database already created from the updated schema.sql.
+4. Review department mapping in the migration before running. Existing services that are not named Registrar, Cashier, or Student Affairs are assigned to Student Affairs by default. Change those mappings first if needed.
+5. Run npm.cmd install if dependencies are missing.
+6. Run npm.cmd run db:seed only after the migration. It updates demo accounts and service mappings; do not run if you do not want demo account passwords reset.
+7. Start with npm.cmd start.
+8. After seeding, log out of any existing account and log in again so the session refreshes its department assignment.
+9. Admin uses /admin for the all-department overview. Department staff use /staff and /queue/staff; the queue desk is restricted to their assigned department.
+
+Demo department operator accounts created by the seed script:
+- Cashier: staff@campus.local / staff123
+- Registrar: registrar@campus.local / registrar123
+- Student Affairs: studentaffairs@campus.local / affairs123
+
+Admin: admin@campus.local / admin123
+Student: student@campus.local / student123
+
+Security: Change demo passwords before real deployment. The seed script resets demo account passwords when rerun.
+
+Validation performed before packaging: Node.js syntax checks passed for the changed route and seed files. Full automated tests and live MySQL integration tests were not run in this environment.

@@ -1,0 +1,93 @@
+# Plan-to-Tasks Traceability Checkpoint
+metadata:
+  generated: "2026-12-22"
+  source_plan: ".github/modernize/student-management/plan.md"
+  target_tasks: ".github/modernize/student-management/plan.md"
+
+summary:
+  total_plan_items: 14
+  covered_plan_items: 14
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 32
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Baseline and RBAC"
+    items:
+      - item_id: "1.1"
+        description: "Baseline and existing behavior"
+        tasks: ["T001", "T002"]
+      - item_id: "1.2"
+        description: "Expand roles and authorization"
+        tasks: ["T003", "T004"]
+      - item_id: "1.3"
+        description: "Security audit foundation"
+        tasks: ["T005", "T006"]
+  - phase_id: "Phase-2"
+    phase_name: "Student Records"
+    items:
+      - item_id: "2.1"
+        description: "Central student profile model"
+        tasks: ["T007", "T008", "T009", "T011"]
+      - item_id: "2.2"
+        description: "Profile workflows and documents"
+        tasks: ["T009", "T010", "T011"]
+  - phase_id: "Phase-3"
+    phase_name: "Admissions and Enrollment"
+    items:
+      - item_id: "3.1"
+        description: "Applications and admission review"
+        tasks: ["T012", "T013"]
+      - item_id: "3.2"
+        description: "Approved applicant conversion"
+        tasks: ["T014", "T015"]
+  - phase_id: "Phase-4"
+    phase_name: "Attendance"
+    items:
+      - item_id: "4.1"
+        description: "Class attendance and summaries"
+        tasks: ["T016", "T017", "T018", "T019"]
+  - phase_id: "Phase-5"
+    phase_name: "Gradebook"
+    items:
+      - item_id: "5.1"
+        description: "Configurable gradebook and reports"
+        tasks: ["T020", "T021", "T022"]
+  - phase_id: "Phase-6"
+    phase_name: "Finance and Communication"
+    items:
+      - item_id: "6.1"
+        description: "Billing, payments, and receipts"
+        tasks: ["T023", "T024"]
+      - item_id: "6.2"
+        description: "Centralized notifications"
+        tasks: ["T025", "T026"]
+  - phase_id: "Phase-7"
+    phase_name: "Reporting, API, Backup, and Verification"
+    items:
+      - item_id: "7.1"
+        description: "Role dashboards and exports"
+        tasks: ["T027", "T028"]
+      - item_id: "7.2"
+        description: "API authentication and integration readiness"
+        tasks: ["T029"]
+      - item_id: "7.3"
+        description: "Backups and final verification"
+        tasks: ["T030", "T031", "T032"]
+
+missing_plan_items: []
+orphan_tasks: []
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-001", "REQ-002", "REQ-047"]
+    tasks: ["T001", "T002"]
+  - plan_item: "2.1"
+    source_requirements: ["REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-008", "REQ-010"]
+    tasks: ["T007", "T008", "T009", "T011"]
+
+validation:
+  passed: true
+  errors: []
+  warnings: []

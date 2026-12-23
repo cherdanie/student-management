@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title><%= typeof title !== 'undefined' ? title : 'Campus Queue' %> | Campus Queue</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <script src="/js/ui.js" defer></script>
+</head>
+<body>
+<% const user = typeof currentUser !== 'undefined' ? currentUser : null; %>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+    <div class="navbar-inner">
+        <a class="brand" href="<%= user ? '/dashboard' : '/login' %>">
+            <span class="brand-mark" aria-hidden="true">CQ</span>
+            <span class="brand-text">Campus Queue<small>Student services</small></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main">
+            <% if (user) { %>
+                <% if (user.role === 'student') { %>
+                    <a href="/student">Student Portal</a>
+                    <a href="/queue/mine">My Tickets</a>
+                    <a href="/student/profile">My Profile</a>
+                <% } else if (user.role === 'admin') { %>
+                    <a href="/admin">Admin Overview</a>
+                    <a href="/admin/services">Services</a>
+                    <a href="/registrar/students">Student Records</a>
+                <% } else if (['staff', 'registrar'].includes(user.role)) { %>
+                    <a href="/staff">Department Home</a>
+                    <a href="/queue/staff">Queue Desk</a>
+                    <% if (user.role === 'registrar') { %><a href="/registrar/students">Student Records</a><% } %>
+                <% } else { %>
+                    <a href="/dashboard">Dashboard</a>
+                <% } %>
+
+                <form class="logout-form" method="post" action="/logout">
+                    <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" />
+                    <button class="logout-button" type="submit">Log out</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Log in</a>
+                <a href="/register">Create account</a>
+            <% } %>
+        </nav>
+    </div>
+</header>
+
+<main class="container" id="content">
+    <% (typeof successMessages !== 'undefined' ? successMessages : []).forEach(m => { %>
+        <div class="alert success" role="status"><%= m %></div>
+    <% }) %>
+
+    <% (typeof errorMessages !== 'undefined' ? errorMessages : []).forEach(m => { %>
+        <div class="alert error" role="alert"><%= m %></div>
+    <% }) %>

@@ -1,0 +1,45 @@
+<%- include('partials/header',{title}) %>
+
+<div class="page-heading">
+  <div><h1>System overview</h1><p>Today's queue activity across all departments.</p></div>
+  <a class="button" href="/admin/services">Manage services</a>
+</div>
+<section class="tally" aria-label="Today's tickets by status">
+  <% Object.entries(ticketCounts).forEach(([status,count])=>{ %>
+  <div class="tally-item <%= status %>"><strong><%= count %></strong><span><%= status.replace('_',' ') %></span></div>
+  <% }) %>
+</section>
+
+<h2 class="section-title">Departments</h2>
+<section class="department-grid">
+  <% departments.forEach(dept=>{ %>
+  <article class="board">
+    <div class="board-head"><h3><%= dept.name %></h3><small><%= dept.service_count %> active services</small></div>
+    <div class="board-now"><span>Now serving</span><strong><%= dept.now_serving || '—' %></strong></div>
+    <dl class="board-metrics four">
+      <div><dt>Waiting</dt><dd><%= dept.waiting %></dd></div>
+      <div><dt>Called</dt><dd><%= dept.called %></dd></div>
+      <div><dt>Serving</dt><dd><%= dept.serving %></dd></div>
+      <div><dt>Done</dt><dd><%= dept.completed %></dd></div>
+    </dl>
+  </article>
+  <% }) %>
+</section>
+
+<h2 class="section-title">System resources</h2>
+<section class="overview-grid">
+  <article class="panel">
+    <h3>Active accounts</h3>
+    <dl class="rows">
+      <div><dt>Students</dt><dd><%= userCounts.student %></dd></div>
+      <div><dt>Staff</dt><dd><%= userCounts.staff + userCounts.registrar %></dd></div>
+      <div><dt>Administrators</dt><dd><%= userCounts.admin %></dd></div>
+    </dl>
+  </article>
+  <article class="panel">
+    <h3>Services</h3>
+    <p class="large-number"><%= services.active %><small> of <%= services.total %> active</small></p>
+    <a href="/admin/services">Configure services</a>
+  </article>
+</section>
+<%- include('partials/footer') %>

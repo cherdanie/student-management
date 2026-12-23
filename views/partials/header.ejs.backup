@@ -1,0 +1,60 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= typeof title !== 'undefined' ? title : 'Campus Queue' %> | Campus Queue</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="navbar-inner">
+        <a class="brand" href="/" aria-label="Campus Queue home">
+          <span class="brand-mark">CQ</span>
+          <span class="brand-text">
+            Campus Queue
+            <small>Student Services</small>
+          </span>
+        </a>
+        <nav class="main-nav">
+          <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+            <a href="/dashboard">Dashboard</a>
+            <% if (currentUser.role === 'student') { %>
+              <a href="/student">Student Home</a>
+              <a href="/student/profile">My Profile</a>
+              <a href="/queue/mine">My Tickets</a>
+            <% } %>
+            <% if (['admin', 'registrar'].includes(currentUser.role)) { %>
+              <a href="/registrar/students">Student Records</a>
+            <% } %>
+            <% if (currentUser.role === 'staff') { %>
+              <a href="/staff">Staff Home</a>
+            <% } %>
+            <% if (['admin', 'staff'].includes(currentUser.role)) { %>
+              <a href="/queue/staff">Queue Desk</a>
+            <% } %>
+            <% if (currentUser.role === 'admin') { %>
+              <a href="/admin">Admin Home</a>
+              <a href="/admin/services">Services</a>
+            <% } %>
+            <form class="logout-form" method="post" action="/logout">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <button class="logout-button" type="submit">Log out</button>
+            </form>
+          <% } else { %>
+            <a class="nav-login" href="/login">Log in</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <% (typeof successMessages !== 'undefined' ? successMessages : []).forEach(m => { %>
+        <div class="alert success"><%= m %></div>
+      <% }) %>
+      <% (typeof errorMessages !== 'undefined' ? errorMessages : []).forEach(m => { %>
+        <div class="alert error"><%= m %></div>
+      <% }) %>
+    </main>
+  </body>
+</html>

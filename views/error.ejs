@@ -1,0 +1,9 @@
+<%- include('partials/header',{title}) %>
+
+<section class="notice">
+  <p class="notice-code">Error <%= status %></p>
+  <h1><%= title %></h1>
+  <p><%= message %></p>
+  <a class="button" href="<%= typeof currentUser !== 'undefined' && currentUser ? '/dashboard' : '/login' %>">Return</a>
+</section>
+<%- include('partials/footer') %>

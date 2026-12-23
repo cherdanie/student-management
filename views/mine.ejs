@@ -1,0 +1,37 @@
+<%- include('partials/header',{title}) %>
+
+<div class="page-heading">
+  <div>
+    <h1>My queue tickets</h1>
+    <p>Your 50 most recent tickets. Only waiting tickets can be cancelled.</p>
+  </div>
+  <a class="button" href="/dashboard">Join a queue</a>
+</div>
+<% if(!tickets.length){ %>
+<p class="empty">No tickets yet. Join a service from your dashboard.</p>
+<% }else{ %>
+<div class="tablewrap">
+  <table class="responsive">
+    <thead><tr><th>Ticket</th><th>Service</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
+    <tbody>
+    <% tickets.forEach(t=>{ %>
+    <tr>
+      <td data-label="Ticket"><b class="num"><%= t.ticket_number %></b></td>
+      <td data-label="Service"><%= t.service_name %></td>
+      <td data-label="Status"><span class="status <%= t.status %>"><%= t.status.replace('_',' ') %></span></td>
+      <td data-label="Joined"><%= new Date(t.created_at).toLocaleString() %></td>
+      <td data-label="Action">
+        <% if(t.status==='waiting'){ %>
+        <form method="post" action="/queue/<%= t.id %>/cancel">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button class="button danger small">Cancel ticket</button>
+        </form>
+        <% }else{ %>—<% } %>
+      </td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('partials/header',{title}) %>
+<div class="auth-layout">
+  <aside class="auth-board">
+    <h2>Get your number, then wait anywhere nearby.</h2>
+    <div class="stub-demo" aria-hidden="true"><span>Cashier</span><strong>C007</strong><span>Sample ticket</span></div>
+    <p>Join a queue for the Cashier, Registrar or Student Affairs, and follow your ticket from your phone.</p>
+  </aside>
+  <section class="auth">
+    <h1>Sign in</h1>
+    <p>Use your campus queue account.</p>
+    <form class="stack" method="post" action="/login">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label>Email<input type="email" name="email" required autocomplete="username" /></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password" /></label>
+      <button class="button full">Log in</button>
+    </form>
+    <p>New student? <a href="/register">Create a student account</a></p>
+    <p class="hint">Local demo accounts are listed in README.md.</p>
+  </section>
+</div>
+<%- include('partials/footer') %>

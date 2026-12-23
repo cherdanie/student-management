@@ -1,0 +1,30 @@
+<%- include('../partials/header',{title}) %>
+
+<div class="page-heading"><div><h1>Student records</h1><p>Search by name, email, student number or course.</p></div></div>
+<section class="panel">
+  <form method="get" action="/registrar/students" class="form-grid">
+    <label>Search<input type="search" name="q" value="<%= search %>" placeholder="Name, email, or student number" /></label>
+    <label>Course<input type="text" name="course" value="<%= course %>" placeholder="Example: BSIT" /></label>
+    <button class="button" type="submit">Filter records</button>
+  </form>
+</section>
+<% if (!students.length) { %><p class="empty">No student records found.</p><% } else { %>
+<div class="tablewrap">
+  <table class="responsive">
+    <thead><tr><th>Student number</th><th>Name</th><th>Course</th><th>Year level</th><th>Status</th><th><span class="sr-only">Action</span></th></tr></thead>
+    <tbody>
+    <% students.forEach(student => { %>
+    <tr>
+      <td data-label="Student number"><b><%= student.student_number || '-' %></b></td>
+      <td data-label="Name"><%= student.full_name %></td>
+      <td data-label="Course"><%= student.course || '-' %></td>
+      <td data-label="Year level"><%= student.year_level || '-' %></td>
+      <td data-label="Status"><span class="status <%= student.enrollment_status %>"><%= student.enrollment_status.replace(/_/g,' ') %></span></td>
+      <td><a class="button secondary small" href="/registrar/students/<%= student.id %>">View</a></td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('../partials/footer') %>
